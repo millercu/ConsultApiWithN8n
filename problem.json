@@ -1,0 +1,457 @@
+{
+  "name": "problem",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "05f2c7ab-2022-4cff-a91e-e71f3f406685",
+      "name": "Click"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1W2udEFNQ7QGQ3_VwcI5RH8ZN3Vk7Gpbn09PrGuYeKrU",
+          "mode": "list",
+          "cachedResultName": "Pokemon",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W2udEFNQ7QGQ3_VwcI5RH8ZN3Vk7Gpbn09PrGuYeKrU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W2udEFNQ7QGQ3_VwcI5RH8ZN3Vk7Gpbn09PrGuYeKrU/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        144,
+        0
+      ],
+      "id": "b262bacf-214c-4cd5-9a7a-514771149811",
+      "name": "Obtener ID",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Vrfur0e9i1QIev2A",
+          "name": "Google Sheets - millercuesta07"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://pokeapi.co/api/v2/pokemon/{{ $json.ID }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "650bfed1-99f8-49be-ba4f-f1367b27968d",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "30da4c4a-24c0-4bd3-b6e5-07e2dcced38b",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "e6746268-a643-4a55-93bb-5750cb76e4f6",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "7afcd0a7-b684-4502-a603-3b6335c6d27c",
+              "name": "type",
+              "value": "={{ $json.types[0].type.name }}",
+              "type": "string"
+            },
+            {
+              "id": "0108bd58-1c27-4b53-93e7-fb9b34d86d4d",
+              "name": "fotos.front",
+              "value": "={{ $json.sprites.front_default }}",
+              "type": "string"
+            },
+            {
+              "id": "65703809-d023-420d-8827-d085c9e04715",
+              "name": "fotos.back",
+              "value": "={{ $json.sprites.back_default }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "e0db24d0-edf8-439b-9328-928e0fe0adc1",
+      "name": "extraer datos necesarios"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1W2udEFNQ7QGQ3_VwcI5RH8ZN3Vk7Gpbn09PrGuYeKrU",
+          "mode": "list",
+          "cachedResultName": "Pokemon",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W2udEFNQ7QGQ3_VwcI5RH8ZN3Vk7Gpbn09PrGuYeKrU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1W2udEFNQ7QGQ3_VwcI5RH8ZN3Vk7Gpbn09PrGuYeKrU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $json.name }}",
+            "Tipo ": "={{ $json.type }}",
+            "Sprite Frontal": "={{ $json.fotos.front }}",
+            "Sprite Posterior": "={{ $json.fotos.back }}",
+            "ID": "={{ $json.id }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Tipo ",
+              "displayName": "Tipo ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sprite Frontal",
+              "displayName": "Sprite Frontal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sprite Posterior",
+              "displayName": "Sprite Posterior",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        0
+      ],
+      "id": "074ac027-5804-4f76-84c2-b9165741f57d",
+      "name": "Actualizar excel con los datos obtenidos",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Vrfur0e9i1QIev2A",
+          "name": "Google Sheets - millercuesta07"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "62b8265b-ad4f-46f2-8627-90b3442bbe35",
+              "leftValue": "={{ $json.Nombre }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        272,
+        0
+      ],
+      "id": "fd99565d-93b2-4f48-b14f-56ffd9427920",
+      "name": "Filtrar user"
+    },
+    {
+      "parameters": {
+        "content": "PRIMER PASO\n\nAbrir hoja de estilos en google para poder obtener el id",
+        "height": 208,
+        "width": 344
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -96,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "81075b49-f825-4e82-be6d-1797f4c570e1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "SEGUNDO PASO \n\nFiltro los datos con condición si esta vacio para así hacer la petición a la api. ",
+        "height": 208,
+        "width": 320,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        256,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "0f7a6a08-6864-4a99-8122-1e99f0401603",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "TERCER\n\nSe extraen los datos que necesito de la api (la api me trae todos los datos) y posterior a obtener los datos necesarios los actualizo en la hoja de estilo ",
+        "height": 304,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        656,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "34724562-5934-4fb3-a5f3-2f530a24ff3b",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "sendTo": "miller.cuesta@uniminuto.edu.co",
+        "subject": "LA API TE HA ENVIADO ",
+        "message": "=<h1>PROCESO HA FINALIZADO</h1>\n<br>\n\n<p>LA ACTUALIZACIÓN TRAJO ({{ $json.ID.length }}) personajes.\n\n<p> Hey, que mas? estos son los datos actualizados vía api. Los nombres son: <br>  <strong>{{ $json.Nombre }}</strong> y sus tipos son:<br> <strong>{{ $json['Tipo '] }}</strong></p>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        0
+      ],
+      "id": "5c43fce5-8735-431e-a5ad-c829aae78ffd",
+      "name": "Enviar un mensaje",
+      "webhookId": "477df070-2f9d-4b94-ad17-08b9e62e30ff",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uah6QIFQ50l3vj40",
+          "name": "Gmail - millercuesta07"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "Nombre"
+            },
+            {
+              "fieldToAggregate": "Tipo "
+            },
+            {
+              "fieldToAggregate": "ID"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "b813bda2-8827-4382-8d12-fa2d979672c6",
+      "name": "Agrupar información"
+    },
+    {
+      "parameters": {
+        "content": "CUARTO\n\nAgrupar datos de la api y enviar correos. ",
+        "height": 288,
+        "width": 352,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1088,
+        -112
+      ],
+      "typeVersion": 1,
+      "id": "07424cc1-2a8c-4b26-a754-bcb38ffbf01e",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Click": {
+      "main": [
+        [
+          {
+            "node": "Obtener ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener ID": {
+      "main": [
+        [
+          {
+            "node": "Filtrar user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "extraer datos necesarios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extraer datos necesarios": {
+      "main": [
+        [
+          {
+            "node": "Actualizar excel con los datos obtenidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar user": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar excel con los datos obtenidos": {
+      "main": [
+        [
+          {
+            "node": "Agrupar información",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrupar información": {
+      "main": [
+        [
+          {
+            "node": "Enviar un mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "42405a15-8fb5-434e-a329-b77844177a41",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ab33a63b9bcd02dddbe6d96358ed2802b5593728eb6338dc6afb952ed1655037"
+  },
+  "nodeGroups": [],
+  "id": "2Hjziqr5RvIdwRDX",
+  "tags": []
+}
